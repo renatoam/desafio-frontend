@@ -10,8 +10,6 @@ interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
-
-  // Actions
   setUser: (user: YouTubeUser | null) => void;
   setTokens: (tokens: OAuthTokens | null) => void;
   setLoading: (loading: boolean) => void;
@@ -62,7 +60,6 @@ export const useAuthStore = create<AuthState>()(
       },
 
       refreshToken: async () => {
-        // TODO: Implement token refresh logic
         console.log('Token refresh not implemented yet');
       },
     }),

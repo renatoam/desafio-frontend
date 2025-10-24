@@ -1,5 +1,3 @@
-// YouTube Data API v3 Types
-
 export interface YouTubeVideo {
   kind: string;
   etag: string;

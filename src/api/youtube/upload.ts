@@ -30,7 +30,6 @@ export const uploadVideo = async (
   accessToken: string,
   params: UploadVideoParams
 ): Promise<UploadVideoResponse> => {
-  // Step 1: Initialize upload
   const metadata = {
     snippet: {
       title: params.title,
@@ -46,8 +45,6 @@ export const uploadVideo = async (
   const formData = new FormData();
   formData.append('metadata', JSON.stringify(metadata));
   formData.append('file', params.file);
-
-  // Step 2: Upload video
   const response = await axios.post<UploadVideoResponse>(
     'https://www.googleapis.com/upload/youtube/v3/videos',
     formData,

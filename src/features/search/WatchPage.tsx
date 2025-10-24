@@ -11,15 +11,11 @@ export const WatchPage = () => {
   const [searchParams] = useSearchParams();
   const videoId = searchParams.get('v') || '';
   const navigate = useNavigate();
-
-  // Fetch video details
   const { data: video, isLoading: videoLoading } = useQuery({
     queryKey: ['video', videoId],
     queryFn: () => getVideoById(videoId),
     enabled: !!videoId,
   });
-
-  // Fetch related videos
   const { data: relatedData, isLoading: relatedLoading } = useQuery({
     queryKey: ['relatedVideos', videoId],
     queryFn: () => getRelatedVideos(videoId, 12),

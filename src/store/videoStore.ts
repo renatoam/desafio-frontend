@@ -7,8 +7,6 @@ interface VideoState {
   recommendedVideos: YouTubeVideo[];
   isLoading: boolean;
   error: string | null;
-
-  // Actions
   setTrendingVideos: (videos: YouTubeVideo[]) => void;
   setSelectedVideo: (video: YouTubeVideo | null) => void;
   setRecommendedVideos: (videos: YouTubeVideo[]) => void;

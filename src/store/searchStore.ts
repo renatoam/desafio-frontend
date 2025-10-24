@@ -11,8 +11,6 @@ interface SearchState {
   error: string | null;
   nextPageToken: string | null;
   hasMore: boolean;
-
-  // Actions
   setQuery: (query: string) => void;
   setResults: (results: YouTubeVideo[]) => void;
   appendResults: (results: YouTubeVideo[]) => void;
@@ -71,11 +69,7 @@ export const useSearchStore = create<SearchState>()(
           query: query.trim(),
           timestamp: Date.now(),
         };
-
-        // Remove duplicate if exists
         const filtered = history.filter(item => item.query !== query.trim());
-
-        // Add to beginning and limit to MAX_SEARCH_HISTORY
         const newHistory = [newHistoryItem, ...filtered].slice(0, MAX_SEARCH_HISTORY);
 
         set({ history: newHistory });

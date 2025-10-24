@@ -1,4 +1,3 @@
-// Export all YouTube API functions
 export * from './client';
 export * from './search';
 export * from './auth';

@@ -9,8 +9,6 @@ import type { YouTubeVideo } from '../../types/youtube';
 export const HomePage = () => {
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState('0');
-
-  // Fetch videos based on category
   const { data: trendingData, isLoading: trendingLoading } = useTrendingVideos('US', 24);
   const { data: categoryData, isLoading: categoryLoading } = useVideosByCategory(
     selectedCategory,

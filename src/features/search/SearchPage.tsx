@@ -26,8 +26,6 @@ export const SearchPage = () => {
   } = useSearchStore();
 
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-
-  // Perform search when query changes
   useEffect(() => {
     if (!queryParam) return;
 
@@ -48,8 +46,6 @@ export const SearchPage = () => {
 
     performSearch();
   }, [queryParam, setResults, setLoading, setError, setNextPageToken]);
-
-  // Load more results
   const handleLoadMore = async () => {
     if (!nextPageToken || isLoadingMore) return;
 

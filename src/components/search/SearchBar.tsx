@@ -20,8 +20,6 @@ export const SearchBar = ({
   const { history, addSearch } = useSearchHistory();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  // Handle search
   const handleSearch = useCallback(
     (searchQuery: string) => {
       if (searchQuery.trim()) {
@@ -32,29 +30,21 @@ export const SearchBar = ({
     },
     [onSearch, addSearch]
   );
-
-  // Auto-search on debounced query change
   useEffect(() => {
     if (debouncedQuery.trim()) {
       handleSearch(debouncedQuery);
     }
   }, [debouncedQuery, handleSearch]);
-
-  // Handle form submit
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
       handleSearch(query);
     }
   };
-
-  // Handle history item click
   const handleHistoryClick = (historyQuery: string) => {
     setQuery(historyQuery);
     handleSearch(historyQuery);
   };
-
-  // Handle click outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {

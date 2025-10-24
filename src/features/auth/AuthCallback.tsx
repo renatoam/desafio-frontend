@@ -27,16 +27,9 @@ export const AuthCallback = () => {
       }
 
       try {
-        // Exchange code for tokens
         const tokens = await exchangeCodeForTokens(code);
-
-        // Get user profile
         const user = await getUserProfile(tokens.access_token);
-
-        // Save to store
         setLogin(user, tokens);
-
-        // Redirect to home
         navigate('/');
       } catch (err) {
         console.error('Auth error:', err);

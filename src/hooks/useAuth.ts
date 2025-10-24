@@ -27,7 +27,7 @@ export const useAuth = () => {
       logout();
     } catch (err) {
       console.error('Logout error:', err);
-      // Still logout locally even if revocation fails
+
       logout();
     } finally {
       setLoading(false);

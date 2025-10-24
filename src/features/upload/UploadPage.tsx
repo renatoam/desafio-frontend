@@ -39,7 +39,6 @@ export const UploadPage = () => {
       setProgress(0);
 
       try {
-        // Upload video
         const result = await uploadVideo(tokens.access_token, {
           file: videoFile,
           title: formData.title,
@@ -49,13 +48,9 @@ export const UploadPage = () => {
           privacyStatus: formData.privacyStatus,
           onProgress: setProgress,
         });
-
-        // Upload thumbnail if provided
         if (thumbnailFile) {
           await setThumbnail(tokens.access_token, result.id, thumbnailFile);
         }
-
-        // Redirect to watch page
         navigate(`/watch?v=${result.id}`);
       } catch (err) {
         console.error('Upload error:', err);
@@ -81,8 +76,6 @@ export const UploadPage = () => {
       setThumbnailFile(file);
     }
   };
-
-  // Redirect if not authenticated
   if (!isAuthenticated) {
     navigate('/');
     return null;
