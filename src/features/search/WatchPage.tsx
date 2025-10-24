@@ -1,0 +1,147 @@
+import { useSearchParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { getVideoById, getRelatedVideos } from '../../api/youtube';
+import { VideoPlayer } from '../../components/video/VideoPlayer';
+import { VideoCard } from '../../components/video/VideoCard';
+import { Spinner } from '../../components/ui/Spinner';
+import { formatNumber, formatRelativeTime } from '../../utils/formatters';
+import { useNavigate } from 'react-router-dom';
+
+export const WatchPage = () => {
+  const [searchParams] = useSearchParams();
+  const videoId = searchParams.get('v') || '';
+  const navigate = useNavigate();
+
+  // Fetch video details
+  const { data: video, isLoading: videoLoading } = useQuery({
+    queryKey: ['video', videoId],
+    queryFn: () => getVideoById(videoId),
+    enabled: !!videoId,
+  });
+
+  // Fetch related videos
+  const { data: relatedData, isLoading: relatedLoading } = useQuery({
+    queryKey: ['relatedVideos', videoId],
+    queryFn: () => getRelatedVideos(videoId, 12),
+    enabled: !!videoId,
+  });
+
+  if (!videoId) {
+    return (
+      <div className="text-center py-12">
+        <p className="text-gray-500 dark:text-gray-400">No video selected</p>
+      </div>
+    );
+  }
+
+  if (videoLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <Spinner size="lg" />
+      </div>
+    );
+  }
+
+  if (!video) {
+    return (
+      <div className="text-center py-12">
+        <p className="text-red-600 dark:text-red-400">Video not found</p>
+      </div>
+    );
+  }
+
+  const relatedVideos = relatedData?.items || [];
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Main Video Section */}
+      <div className="lg:col-span-2 space-y-4">
+        <VideoPlayer videoId={videoId} title={video.snippet.title} />
+
+        {/* Video Info */}
+        <div className="space-y-4">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            {video.snippet.title}
+          </h1>
+
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <p className="font-semibold text-gray-900 dark:text-gray-100">
+                {video.snippet.channelTitle}
+              </p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {formatRelativeTime(video.snippet.publishedAt)}
+              </p>
+            </div>
+
+            {video.statistics && (
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-gray-600 dark:text-gray-400"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    <path
+                      fillRule="evenodd"
+                      d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {formatNumber(video.statistics.viewCount)} views
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-gray-600 dark:text-gray-400"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" />
+                  </svg>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {formatNumber(video.statistics.likeCount)}
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Description */}
+          <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4">
+            <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
+              {video.snippet.description}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Related Videos Sidebar */}
+      <div className="space-y-4">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Related Videos</h2>
+
+        {relatedLoading ? (
+          <div className="flex justify-center py-8">
+            <Spinner />
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {relatedVideos.map(relatedVideo => {
+              const relatedVideoId =
+                typeof relatedVideo.id === 'string' ? relatedVideo.id : relatedVideo.id.videoId;
+              return (
+                <VideoCard
+                  key={relatedVideoId}
+                  video={relatedVideo}
+                  onClick={() => navigate(`/watch?v=${relatedVideoId}`)}
+                />
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
