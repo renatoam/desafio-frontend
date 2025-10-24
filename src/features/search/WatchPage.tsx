@@ -11,10 +11,16 @@ export const WatchPage = () => {
   const [searchParams] = useSearchParams();
   const videoId = searchParams.get('v') || '';
   const navigate = useNavigate();
-  const { data: video, isLoading: videoLoading } = useQuery({
+  const {
+    data: video,
+    isLoading: videoLoading,
+    error: videoError,
+  } = useQuery({
     queryKey: ['video', videoId],
     queryFn: () => getVideoById(videoId),
     enabled: !!videoId,
+    retry: 3,
+    retryDelay: 2000,
   });
   const { data: relatedData, isLoading: relatedLoading } = useQuery({
     queryKey: ['relatedVideos', videoId],
@@ -40,6 +46,62 @@ export const WatchPage = () => {
     return (
       <div className="flex items-center justify-center py-20">
         <Spinner size="lg" />
+      </div>
+    );
+  }
+
+  if (videoError) {
+    return (
+      <div className="max-w-2xl mx-auto text-center py-12 space-y-6">
+        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6">
+          <div className="flex justify-center mb-4">
+            <svg
+              className="w-16 h-16 text-yellow-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-3">
+            Video is Processing
+          </h2>
+          <p className="text-gray-700 dark:text-gray-300 mb-4">
+            Your video was uploaded successfully and is currently being processed by YouTube. This
+            usually takes a few minutes.
+          </p>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+            You can check your video status directly on{' '}
+            <a
+              href={`https://youtube.com/watch?v=${videoId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-red-600 dark:text-red-400 underline hover:text-red-700 dark:hover:text-red-300"
+            >
+              YouTube
+            </a>
+          </p>
+          <div className="flex gap-4 justify-center">
+            <button
+              onClick={() => window.location.reload()}
+              className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+            >
+              Refresh Page
+            </button>
+            <button
+              onClick={() => navigate('/')}
+              className="px-6 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+            >
+              Go Home
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
