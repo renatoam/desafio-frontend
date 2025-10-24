@@ -81,9 +81,21 @@ export const getRelatedVideos = async (
     maxResults,
   };
 
-  const response = await youtubeClient.get<YouTubeSearchResponse>('/search', {
-    params,
-  });
-
-  return response.data;
+  try {
+    const response = await youtubeClient.get<YouTubeSearchResponse>('/search', {
+      params,
+    });
+    return response.data;
+  } catch (error) {
+    console.warn('Failed to get related videos, returning empty list:', error);
+    return {
+      kind: 'youtube#searchListResponse',
+      etag: '',
+      pageInfo: {
+        totalResults: 0,
+        resultsPerPage: 0,
+      },
+      items: [],
+    };
+  }
 };

@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { getVideoById, getRelatedVideos } from '../../api/youtube';
+import { getVideoById, getRelatedVideos, getTrendingVideos } from '../../api/youtube';
 import { VideoPlayer } from '../../components/video/VideoPlayer';
 import { VideoCard } from '../../components/video/VideoCard';
 import { Spinner } from '../../components/ui/Spinner';
@@ -20,6 +20,12 @@ export const WatchPage = () => {
     queryKey: ['relatedVideos', videoId],
     queryFn: () => getRelatedVideos(videoId, 12),
     enabled: !!videoId,
+  });
+
+  const { data: trendingData } = useQuery({
+    queryKey: ['trending'],
+    queryFn: () => getTrendingVideos('US', 12),
+    enabled: !!videoId && (!relatedData || relatedData.items.length === 0),
   });
 
   if (!videoId) {
@@ -47,6 +53,8 @@ export const WatchPage = () => {
   }
 
   const relatedVideos = relatedData?.items || [];
+  const showTrending = relatedVideos.length === 0;
+  const videosToShow = showTrending ? trendingData?.items || [] : relatedVideos;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -112,15 +120,21 @@ export const WatchPage = () => {
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Related Videos</h2>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+          {showTrending ? 'Trending Videos' : 'Related Videos'}
+        </h2>
 
         {relatedLoading ? (
           <div className="flex justify-center py-8">
             <Spinner />
           </div>
+        ) : videosToShow.length === 0 ? (
+          <div className="text-center py-8">
+            <p className="text-gray-500 dark:text-gray-400 text-sm">No related videos available</p>
+          </div>
         ) : (
           <div className="space-y-4">
-            {relatedVideos.map(relatedVideo => {
+            {videosToShow.map(relatedVideo => {
               const relatedVideoId =
                 typeof relatedVideo.id === 'string' ? relatedVideo.id : relatedVideo.id.videoId;
               return (
