@@ -23,9 +23,6 @@ export interface UploadVideoResponse {
   };
 }
 
-/**
- * Upload a video to YouTube
- */
 export const uploadVideo = async (
   accessToken: string,
   params: UploadVideoParams
@@ -69,9 +66,6 @@ export const uploadVideo = async (
   return response.data;
 };
 
-/**
- * Set video thumbnail
- */
 export const setThumbnail = async (
   accessToken: string,
   videoId: string,

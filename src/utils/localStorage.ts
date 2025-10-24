@@ -1,11 +1,4 @@
-/**
- * Utility functions for localStorage operations
- */
-
 export const storage = {
-  /**
-   * Get item from localStorage with JSON parsing
-   */
   get: <T>(key: string, defaultValue?: T): T | null => {
     try {
       const item = localStorage.getItem(key);
@@ -16,9 +9,6 @@ export const storage = {
     }
   },
 
-  /**
-   * Set item to localStorage with JSON stringification
-   */
   set: <T>(key: string, value: T): boolean => {
     try {
       localStorage.setItem(key, JSON.stringify(value));
@@ -29,9 +19,6 @@ export const storage = {
     }
   },
 
-  /**
-   * Remove item from localStorage
-   */
   remove: (key: string): boolean => {
     try {
       localStorage.removeItem(key);
@@ -42,9 +29,6 @@ export const storage = {
     }
   },
 
-  /**
-   * Clear all localStorage
-   */
   clear: (): boolean => {
     try {
       localStorage.clear();

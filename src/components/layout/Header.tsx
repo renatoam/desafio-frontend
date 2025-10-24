@@ -14,8 +14,8 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-      <div className="container mx-auto px-2 sm:px-4">
-        <div className="flex items-center gap-2 sm:gap-4 h-14 sm:h-16">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center sm:justify-between gap-2 sm:gap-4 h-16 sm:h-20">
           <Link to="/" className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             <svg
               className="w-6 h-6 sm:w-8 sm:h-8 text-red-600"
@@ -29,7 +29,7 @@ export const Header = () => {
             </span>
           </Link>
 
-          <div className="flex-1 max-w-2xl mx-2 sm:mx-0">
+          <div className="flex-1 max-w-2xl">
             <SearchBar onSearch={handleSearch} />
           </div>
 

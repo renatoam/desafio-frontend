@@ -8,9 +8,6 @@ import {
 } from '../api/youtube';
 import type { SearchQuery } from '../types/youtube';
 
-/**
- * Hook for searching videos
- */
 export const useSearchVideos = (query: SearchQuery, enabled: boolean = true) => {
   return useQuery({
     queryKey: ['searchVideos', query],
@@ -20,9 +17,6 @@ export const useSearchVideos = (query: SearchQuery, enabled: boolean = true) => 
   });
 };
 
-/**
- * Hook for getting video details
- */
 export const useVideoDetails = (videoIds: string[]) => {
   return useQuery({
     queryKey: ['videoDetails', videoIds],
@@ -32,9 +26,6 @@ export const useVideoDetails = (videoIds: string[]) => {
   });
 };
 
-/**
- * Hook for getting trending videos
- */
 export const useTrendingVideos = (regionCode: string = 'US', maxResults: number = 12) => {
   return useQuery({
     queryKey: ['trendingVideos', regionCode, maxResults],
@@ -43,9 +34,6 @@ export const useTrendingVideos = (regionCode: string = 'US', maxResults: number 
   });
 };
 
-/**
- * Hook for getting videos by category
- */
 export const useVideosByCategory = (categoryId: string, maxResults: number = 12) => {
   return useQuery({
     queryKey: ['videosByCategory', categoryId, maxResults],
@@ -55,9 +43,6 @@ export const useVideosByCategory = (categoryId: string, maxResults: number = 12)
   });
 };
 
-/**
- * Hook for getting related videos
- */
 export const useRelatedVideos = (videoId: string, maxResults: number = 12) => {
   return useQuery({
     queryKey: ['relatedVideos', videoId, maxResults],
@@ -67,9 +52,6 @@ export const useRelatedVideos = (videoId: string, maxResults: number = 12) => {
   });
 };
 
-/**
- * Hook for mutation-based search (for manual triggers)
- */
 export const useSearchVideosMutation = () => {
   return useMutation({
     mutationFn: (query: SearchQuery) => searchVideos(query),

@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react';
 
-/**
- * Hook for debouncing values
- */
 export const useDebounce = <T>(value: T, delay: number = 500): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
 

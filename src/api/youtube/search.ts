@@ -2,9 +2,6 @@ import type { SearchQuery, YouTubeSearchResponse } from '../../types/youtube';
 import { youtubeClient } from './client';
 import { DEFAULT_MAX_RESULTS } from '../../utils/constants';
 
-/**
- * Search for videos on YouTube
- */
 export const searchVideos = async (query: SearchQuery): Promise<YouTubeSearchResponse> => {
   const params = {
     part: 'snippet',
@@ -24,9 +21,6 @@ export const searchVideos = async (query: SearchQuery): Promise<YouTubeSearchRes
   return response.data;
 };
 
-/**
- * Get video details by IDs
- */
 export const getVideoDetails = async (videoIds: string[]): Promise<YouTubeSearchResponse> => {
   const params = {
     part: 'snippet,contentDetails,statistics',
@@ -40,9 +34,6 @@ export const getVideoDetails = async (videoIds: string[]): Promise<YouTubeSearch
   return response.data;
 };
 
-/**
- * Get trending videos by region
- */
 export const getTrendingVideos = async (
   regionCode: string = 'US',
   maxResults: number = DEFAULT_MAX_RESULTS
@@ -61,9 +52,6 @@ export const getTrendingVideos = async (
   return response.data;
 };
 
-/**
- * Get videos by category
- */
 export const getVideosByCategory = async (
   categoryId: string,
   maxResults: number = DEFAULT_MAX_RESULTS
@@ -82,9 +70,6 @@ export const getVideosByCategory = async (
   return response.data;
 };
 
-/**
- * Get related videos
- */
 export const getRelatedVideos = async (
   videoId: string,
   maxResults: number = 12

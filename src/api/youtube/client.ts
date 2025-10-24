@@ -1,9 +1,6 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios';
 import { YOUTUBE_API_BASE_URL, YOUTUBE_API_KEY } from '../../utils/constants';
 
-/**
- * Create YouTube API client
- */
 export const createYouTubeClient = (accessToken?: string): AxiosInstance => {
   const config: AxiosRequestConfig = {
     baseURL: YOUTUBE_API_BASE_URL,
@@ -50,4 +47,5 @@ export const createYouTubeClient = (accessToken?: string): AxiosInstance => {
 
   return client;
 };
+
 export const youtubeClient = createYouTubeClient();

@@ -50,11 +50,9 @@ export const WatchPage = () => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      {/* Main Video Section */}
       <div className="lg:col-span-2 space-y-4">
         <VideoPlayer videoId={videoId} title={video.snippet.title} />
 
-        {/* Video Info */}
         <div className="space-y-4">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
             {video.snippet.title}
@@ -105,7 +103,6 @@ export const WatchPage = () => {
             )}
           </div>
 
-          {/* Description */}
           <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4">
             <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
               {video.snippet.description}
@@ -114,7 +111,6 @@ export const WatchPage = () => {
         </div>
       </div>
 
-      {/* Related Videos Sidebar */}
       <div className="space-y-4">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Related Videos</h2>
 

@@ -1,9 +1,6 @@
 import { useCallback } from 'react';
 import { useSearchStore } from '../store/searchStore';
 
-/**
- * Hook for managing search history
- */
 export const useSearchHistory = () => {
   const history = useSearchStore(state => state.history);
   const addToHistory = useSearchStore(state => state.addToHistory);

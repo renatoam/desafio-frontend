@@ -7,6 +7,7 @@ import { SearchPage } from './features/search/SearchPage';
 import { WatchPage } from './features/search/WatchPage';
 import { AuthCallback } from './features/auth/AuthCallback';
 import { UploadPage } from './features/upload/UploadPage';
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

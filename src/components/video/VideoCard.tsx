@@ -14,7 +14,6 @@ export const VideoCard = ({ video, onClick }: VideoCardProps) => {
 
   return (
     <Card hover onClick={onClick} className="overflow-hidden">
-      {/* Thumbnail */}
       <div className="relative aspect-video bg-gray-200 dark:bg-gray-700">
         <img
           src={thumbnail.url}
@@ -29,19 +28,15 @@ export const VideoCard = ({ video, onClick }: VideoCardProps) => {
         )}
       </div>
 
-      {/* Content */}
       <div className="p-3">
-        {/* Title */}
         <h3 className="font-semibold text-sm line-clamp-2 mb-2 text-gray-900 dark:text-gray-100">
           {video.snippet.title}
         </h3>
 
-        {/* Channel */}
         <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">
           {video.snippet.channelTitle}
         </p>
 
-        {/* Stats */}
         <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-500">
           {views && <span>{formatNumber(views)} views</span>}
           {views && <span>•</span>}

@@ -48,9 +48,35 @@ export const UploadPage = () => {
           privacyStatus: formData.privacyStatus,
           onProgress: setProgress,
         });
+
         if (thumbnailFile) {
-          await setThumbnail(tokens.access_token, result.id, thumbnailFile);
+          try {
+            await setThumbnail(tokens.access_token, result.id, thumbnailFile);
+          } catch (thumbnailErr) {
+            console.error('Thumbnail upload error:', thumbnailErr);
+
+            if (thumbnailErr && typeof thumbnailErr === 'object' && 'response' in thumbnailErr) {
+              const axiosError = thumbnailErr as { response?: { status?: number } };
+              if (axiosError.response?.status === 403) {
+                setError(
+                  'Video uploaded successfully, but custom thumbnails require a verified YouTube channel. Please verify your channel at https://www.youtube.com/verify'
+                );
+                setTimeout(() => {
+                  navigate(`/watch?v=${result.id}`);
+                }, 5000);
+                return;
+              }
+            }
+            setError(
+              'Video uploaded, but thumbnail upload failed. You can set it manually on YouTube.'
+            );
+            setTimeout(() => {
+              navigate(`/watch?v=${result.id}`);
+            }, 3000);
+            return;
+          }
         }
+
         navigate(`/watch?v=${result.id}`);
       } catch (err) {
         console.error('Upload error:', err);
@@ -86,7 +112,6 @@ export const UploadPage = () => {
       <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Upload Video</h1>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Video Upload */}
         <Card className="p-6">
           <h2 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">
             Video File
@@ -105,7 +130,6 @@ export const UploadPage = () => {
           )}
         </Card>
 
-        {/* Video Details */}
         <Card className="p-6 space-y-4">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Video Details</h2>
 
@@ -162,11 +186,22 @@ export const UploadPage = () => {
           </div>
         </Card>
 
-        {/* Thumbnail (Optional) */}
         <Card className="p-6">
           <h2 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">
             Thumbnail (Optional)
           </h2>
+          <p className="text-sm text-yellow-600 dark:text-yellow-400 mb-3 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+            ⚠️ Custom thumbnails require a verified YouTube channel. If your channel is not
+            verified, the video will still upload successfully, but the thumbnail will be skipped.{' '}
+            <a
+              href="https://www.youtube.com/verify"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-yellow-700 dark:hover:text-yellow-300"
+            >
+              Verify your channel here
+            </a>
+          </p>
           <input
             type="file"
             accept="image/*"
@@ -176,7 +211,6 @@ export const UploadPage = () => {
           />
         </Card>
 
-        {/* Progress */}
         {isUploading && (
           <Card className="p-6">
             <div className="space-y-2">
@@ -194,14 +228,12 @@ export const UploadPage = () => {
           </Card>
         )}
 
-        {/* Error */}
         {error && (
           <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
             <p className="text-red-600 dark:text-red-400">{error}</p>
           </div>
         )}
 
-        {/* Submit Button */}
         <div className="flex gap-4">
           <Button
             type="submit"

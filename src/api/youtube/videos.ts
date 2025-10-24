@@ -1,9 +1,6 @@
 import { createYouTubeClient } from './client';
 import type { YouTubeVideo, YouTubeChannel } from '../../types/youtube';
 
-/**
- * Get my channel information
- */
 export const getMyChannel = async (accessToken: string): Promise<YouTubeChannel> => {
   const client = createYouTubeClient(accessToken);
 
@@ -21,9 +18,6 @@ export const getMyChannel = async (accessToken: string): Promise<YouTubeChannel>
   return response.data.items[0];
 };
 
-/**
- * Get my uploaded videos
- */
 export const getMyVideos = async (
   accessToken: string,
   maxResults: number = 25
@@ -42,9 +36,6 @@ export const getMyVideos = async (
   return response.data.items;
 };
 
-/**
- * Get video by ID
- */
 export const getVideoById = async (videoId: string): Promise<YouTubeVideo> => {
   const client = createYouTubeClient();
 
@@ -62,9 +53,6 @@ export const getVideoById = async (videoId: string): Promise<YouTubeVideo> => {
   return response.data.items[0];
 };
 
-/**
- * Like a video
- */
 export const likeVideo = async (accessToken: string, videoId: string): Promise<void> => {
   const client = createYouTubeClient(accessToken);
 
@@ -76,9 +64,6 @@ export const likeVideo = async (accessToken: string, videoId: string): Promise<v
   });
 };
 
-/**
- * Dislike a video
- */
 export const dislikeVideo = async (accessToken: string, videoId: string): Promise<void> => {
   const client = createYouTubeClient(accessToken);
 
@@ -90,9 +75,6 @@ export const dislikeVideo = async (accessToken: string, videoId: string): Promis
   });
 };
 
-/**
- * Delete a video
- */
 export const deleteVideo = async (accessToken: string, videoId: string): Promise<void> => {
   const client = createYouTubeClient(accessToken);
 

@@ -43,7 +43,6 @@ export const SearchHistory = ({ history, onSelect, onClose }: SearchHistoryProps
               onClick={() => onSelect(item.query)}
               className="flex items-center gap-3 px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded cursor-pointer group"
             >
-              {/* History Icon */}
               <svg
                 className="w-4 h-4 text-gray-400 flex-shrink-0"
                 fill="none"
@@ -58,10 +57,8 @@ export const SearchHistory = ({ history, onSelect, onClose }: SearchHistoryProps
                 />
               </svg>
 
-              {/* Query */}
               <span className="flex-1 text-sm text-gray-700 dark:text-gray-300">{item.query}</span>
 
-              {/* Remove Button */}
               <button
                 onClick={e => handleRemove(e, item.id)}
                 className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-red-600 dark:hover:text-red-400"

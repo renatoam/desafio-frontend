@@ -2,9 +2,6 @@ import { useCallback } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { getAuthorizationUrl, getUserProfile, revokeToken } from '../api/youtube';
 
-/**
- * Hook for authentication
- */
 export const useAuth = () => {
   const { user, tokens, isAuthenticated, isLoading, error } = useAuthStore();
   const { login: setLogin, logout, setLoading, setError } = useAuthStore();

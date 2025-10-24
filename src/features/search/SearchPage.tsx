@@ -26,6 +26,7 @@ export const SearchPage = () => {
   } = useSearchStore();
 
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+
   useEffect(() => {
     if (!queryParam) return;
 
@@ -46,6 +47,7 @@ export const SearchPage = () => {
 
     performSearch();
   }, [queryParam, setResults, setLoading, setError, setNextPageToken]);
+
   const handleLoadMore = async () => {
     if (!nextPageToken || isLoadingMore) return;
 
@@ -95,7 +97,6 @@ export const SearchPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Results Header */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
           Search results for "{queryParam}"
@@ -105,10 +106,8 @@ export const SearchPage = () => {
         </p>
       </div>
 
-      {/* Results Grid */}
       <VideoGrid videos={results} onVideoClick={handleVideoClick} />
 
-      {/* Load More Button */}
       {hasMore && (
         <div className="flex justify-center pt-4">
           <Button variant="secondary" onClick={handleLoadMore} isLoading={isLoadingMore}>

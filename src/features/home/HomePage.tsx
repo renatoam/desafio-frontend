@@ -25,7 +25,6 @@ export const HomePage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Category Filter */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2">
         {VIDEO_CATEGORIES.map(category => (
           <button
@@ -45,7 +44,6 @@ export const HomePage = () => {
         ))}
       </div>
 
-      {/* Videos Grid */}
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
           <Spinner size="lg" />

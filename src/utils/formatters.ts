@@ -1,11 +1,3 @@
-/**
- * Utility functions for formatting data
- */
-
-/**
- * Format large numbers (views, likes, etc.)
- * Example: 1234567 -> "1.2M"
- */
 export const formatNumber = (num: number | string): string => {
   const n = typeof num === 'string' ? parseInt(num, 10) : num;
 
@@ -23,10 +15,6 @@ export const formatNumber = (num: number | string): string => {
   return n.toString();
 };
 
-/**
- * Format ISO 8601 duration to readable format
- * Example: "PT4M13S" -> "4:13"
- */
 export const formatDuration = (duration: string): string => {
   const match = duration.match(/PT(\d+H)?(\d+M)?(\d+S)?/);
 
@@ -43,10 +31,6 @@ export const formatDuration = (duration: string): string => {
   return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 };
 
-/**
- * Format date to relative time
- * Example: "2023-01-15" -> "2 months ago"
- */
 export const formatRelativeTime = (dateString: string): string => {
   const date = new Date(dateString);
   const now = new Date();
@@ -68,9 +52,6 @@ export const formatRelativeTime = (dateString: string): string => {
   return 'just now';
 };
 
-/**
- * Extract video ID from various YouTube URL formats
- */
 export const extractVideoId = (url: string): string | null => {
   const patterns = [
     /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/,
@@ -88,9 +69,6 @@ export const extractVideoId = (url: string): string | null => {
   return null;
 };
 
-/**
- * Truncate text with ellipsis
- */
 export const truncateText = (text: string, maxLength: number): string => {
   if (text.length <= maxLength) return text;
   return text.substring(0, maxLength) + '...';
