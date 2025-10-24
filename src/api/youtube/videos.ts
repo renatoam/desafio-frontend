@@ -36,8 +36,11 @@ export const getMyVideos = async (
   return response.data.items;
 };
 
-export const getVideoById = async (videoId: string): Promise<YouTubeVideo> => {
-  const client = createYouTubeClient();
+export const getVideoById = async (
+  videoId: string,
+  accessToken?: string
+): Promise<YouTubeVideo> => {
+  const client = createYouTubeClient(accessToken);
 
   const response = await client.get<{ items: YouTubeVideo[] }>('/videos', {
     params: {

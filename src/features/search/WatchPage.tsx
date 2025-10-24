@@ -6,18 +6,20 @@ import { VideoCard } from '../../components/video/VideoCard';
 import { Spinner } from '../../components/ui/Spinner';
 import { formatNumber, formatRelativeTime } from '../../utils/formatters';
 import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../../store/authStore';
 
 export const WatchPage = () => {
   const [searchParams] = useSearchParams();
   const videoId = searchParams.get('v') || '';
   const navigate = useNavigate();
+  const { tokens } = useAuthStore();
   const {
     data: video,
     isLoading: videoLoading,
     error: videoError,
   } = useQuery({
-    queryKey: ['video', videoId],
-    queryFn: () => getVideoById(videoId),
+    queryKey: ['video', videoId, tokens?.access_token],
+    queryFn: () => getVideoById(videoId, tokens?.access_token),
     enabled: !!videoId,
     retry: 3,
     retryDelay: 2000,
