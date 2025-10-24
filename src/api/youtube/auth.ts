@@ -23,7 +23,7 @@ export const getAuthorizationUrl = (): string => {
 };
 
 export const exchangeCodeForTokens = async (code: string): Promise<OAuthTokens> => {
-  const response = await axios.post<OAuthTokens>(OAUTH_TOKEN_URL, {
+  const params = new URLSearchParams({
     code,
     client_id: YOUTUBE_CLIENT_ID,
     client_secret: YOUTUBE_CLIENT_SECRET,
@@ -31,15 +31,27 @@ export const exchangeCodeForTokens = async (code: string): Promise<OAuthTokens> 
     grant_type: 'authorization_code',
   });
 
+  const response = await axios.post<OAuthTokens>(OAUTH_TOKEN_URL, params, {
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+  });
+
   return response.data;
 };
 
 export const refreshAccessToken = async (refreshToken: string): Promise<OAuthTokens> => {
-  const response = await axios.post<OAuthTokens>(OAUTH_TOKEN_URL, {
+  const params = new URLSearchParams({
     refresh_token: refreshToken,
     client_id: YOUTUBE_CLIENT_ID,
     client_secret: YOUTUBE_CLIENT_SECRET,
     grant_type: 'refresh_token',
+  });
+
+  const response = await axios.post<OAuthTokens>(OAUTH_TOKEN_URL, params, {
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
   });
 
   return response.data;
