@@ -7,6 +7,7 @@ import { SearchPage } from './features/search/SearchPage';
 import { WatchPage } from './features/search/WatchPage';
 import { AuthCallback } from './features/auth/AuthCallback';
 import { UploadPage } from './features/upload/UploadPage';
+import { MyVideosPage } from './features/myvideos/MyVideosPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,6 +30,7 @@ function App() {
               <Route path="search" element={<SearchPage />} />
               <Route path="watch" element={<WatchPage />} />
               <Route path="upload" element={<UploadPage />} />
+              <Route path="my-videos" element={<MyVideosPage />} />
               <Route path="auth/callback" element={<AuthCallback />} />
             </Route>
           </Routes>
